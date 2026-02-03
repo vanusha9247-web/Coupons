@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Baby 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  margin: 30px 20px 10px;
+  color: #ff2f6d;
+  font-size: 2.8em;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.2em;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.music-control {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.music-control button {
+  background: #ff2f6d;
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.coupons-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  padding: 0 30px 50px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.coupon {
+  background: linear-gradient(135deg, #ffffff, #fff0f5);
+  border-radius: 22px;
+  padding: 25px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.coupon:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.coupon.selected {
+  background: linear-gradient(135deg, #ff2f6d, #ff8fab);
+  color: white;
+}
+
+.coupon h3 {
+  margin: 0;
+  font-size: 1.4em;
+  color: #ff2f6d;
+}
+
+.coupon.selected h3,
+.coupon.selected .expiry {
+  color: white;
+}
+
+.emoji {
+  font-size: 3.2em;
+  margin: 15px 0;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.expiry {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.message-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.message-box {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  max-width: 450px;
+  text-align: center;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% {transform: scale(0.6);}
+  100% {transform: scale(1);}
+}
+
+.message-box h2 {
+  color: #ff2f6d;
+  font-size: 1.8em;
+}
+
+.message-box p {
+  font-size: 1.15em;
+  color: #444;
+  line-height: 1.5;
+}
+
+.message-box button {
+  margin-top: 25px;
+  padding: 12px 35px;
+  border: none;
+  border-radius: 30px;
+  background: #ff2f6d;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.final-message {
+  display: none;
+  background: white;
+  margin: 40px 20px 70px;
+  padding: 50px;
+  border-radius: 35px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+.final-message h2 {
+  color: #ff2f6d;
+  font-size: 2.4em;
+}
+
+.final-message p {
+  font-size: 1.3em;
+  line-height: 1.7;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+</audio>
+
+<h1>🎂 Happy Birthday Baby 🎂</h1>
+<p class="subtitle">
+I couldn’t wrap this… so I coded it 💕  
+Here are some lifetime coupons made just for you 😘
+</p>
+
+<div class="music-control">
+  <button onclick="toggleMusic()">🎶 Play / Pause Music</button>
+</div>
+
+<div class="coupons-container">
+
+  <div class="coupon" data-msg="Shopping spree unlocked 🛍️  
+Yes, even for that thing you said you don’t need… but totally do 😄">
+    <div class="emoji">🛍️</div>
+    <h3>Shopping Spree</h3>
+    <div class="expiry">Valid forever ♾️</div>
+  </div>
+
+  <div class="coupon" data-msg="A proper dinner date 🍽️  
+No phones. Just us. And dessert… always dessert ❤️">
+    <div class="emoji">🍽️</div>
+    <h3>Dinner Date</h3>
+    <div class="expiry">No expiry 💕</div>
+  </div>
+
+  <div class="coupon" data-msg="Movie night 🎬  
+You pick the movie… even if I already know the ending 🙈">
+    <div class="emoji">🎬</div>
+    <h3>Movie Night</h3>
+    <div class="expiry">Anytime 🍿</div>
+  </div>
+
+  <div class="coupon" data-msg="A gift of your choice 🎁  
+No judging. No questions. Just happy smiles 😌">
+    <div class="emoji">🎁</div>
+    <h3>Gift of Your Choice</h3>
+    <div class="expiry">Lifetime validity 💖</div>
+  </div>
+
+  <div class="coupon" data-msg="Spa day 💆‍♀️  
+Because even the strongest need pampering sometimes ✨">
+    <div class="emoji">💆‍♀️</div>
+    <h3>Spa Day</h3>
+    <div class="expiry">Redeem anytime 🌸</div>
+  </div>
+
+  <div class="coupon" data-msg="Road trip 🚗  
+No destination needed… just music, snacks, and you beside me 💕">
+    <div class="emoji">🚗</div>
+    <h3>Road Trip</h3>
+    <div class="expiry">Any weekend 💫</div>
+  </div>
+
+  <div class="coupon" data-msg="One wish granted ✨  
+Use wisely… or dangerously 😏  
+I promise I won’t say no 😉">
+    <div class="emoji">✨</div>
+    <h3>One Wish Granted</h3>
+    <div class="expiry">No limits 😘</div>
+  </div>
+
+</div>
+
+<div class="message-overlay" id="overlay">
+  <div class="message-box">
+    <h2>💖 Just for you 💖</h2>
+    <p id="popupText"></p>
+    <button onclick="closePopup()">Aww 🥹❤️</button>
+  </div>
+</div>
+
+<div class="final-message" id="finalMessage">
+  <h2>🎉 Happy Birthday My Love 🎉</h2>
+  <p>
+    These coupons aren’t just things… they’re moments 💖<br><br>
+    Use them whenever you want, however you want.  
+    There’s no expiry date — just memories waiting to happen ✨<br><br>
+    Thank you for being my favorite person, my comfort, my laughter,  
+    and the best part of every day 💕
+  </p>
+</div>
+
+<script>
+const coupons = document.querySelectorAll('.coupon');
+const overlay = document.getElementById('overlay');
+const popupText = document.getElementById('popupText');
+const finalMessage = document.getElementById('finalMessage');
+const music = document.getElementById('bgMusic');
+
+let selected = 0;
+
+coupons.forEach(coupon => {
+  coupon.addEventListener('click', () => {
+    if (!coupon.classList.contains('selected')) {
+      coupon.classList.add('selected');
+      selected++;
+    }
+    popupText.textContent = coupon.dataset.msg;
+    overlay.style.display = 'flex';
+
+    if (selected === coupons.length) {
+      setTimeout(() => {
+        finalMessage.style.display = 'block';
+        finalMessage.scrollIntoView({ behavior: 'smooth' });
+      }, 800);
+    }
+  });
+});
+
+function closePopup() {
+  overlay.style.display = 'none';
+}
+
+function toggleMusic() {
+  if (music.paused) music.play();
+  else music.pause();
+}
+</script>
+
+</body>
+</html>
